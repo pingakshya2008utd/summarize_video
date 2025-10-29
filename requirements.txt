@@ -1,0 +1,11 @@
+# Dependencies
+langgraph==0.2.28
+langchain==0.3.0
+langchain-openai==0.2.0
+openai==1.50.0
+python-dotenv==1.0.0
+google-api-python-client==2.147.0
+
+# Video processing and transcription
+ffmpeg-python==0.2.0
+deepgram-sdk==3.3.6
