@@ -46,8 +46,8 @@ summarize_lecture/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/summarize_lecture.git
-   cd summarize_lecture
+   git clone https://github.com/pingakshya2008utd/summarize_video.git
+   cd summarize_video
    ```
 
 2. **Install dependencies**
