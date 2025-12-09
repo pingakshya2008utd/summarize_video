@@ -216,6 +216,30 @@ def main():
             filepath = save_summary(video_id, final_state['summary_markdown'])
             print(f"\n✅ Summary saved to: {filepath}")
             
+            # Ask if user wants to generate PDF
+            print(f"\n📄 Would you like to generate a professional PDF? (y/n): ", end="")
+            pdf_choice = input().strip().lower()
+            
+            if pdf_choice in ['y', 'yes']:
+                try:
+                    print("🔄 Generating student-friendly PDF...")
+                    # Import PDF generator
+                    from utils.pdf_generator import generate_pdf_from_markdown_file
+                    
+                    # Generate PDF
+                    pdf_path = generate_pdf_from_markdown_file(filepath)
+                    print(f"✅ Professional PDF generated: {Path(pdf_path).name}")
+                    
+                    # Store PDF path for later display
+                    globals()['generated_pdf'] = pdf_path
+                    
+                except ImportError:
+                    print("❌ PDF generation not available. Install dependencies with:")
+                    print("   pip install weasyprint markdown matplotlib requests")
+                except Exception as e:
+                    print(f"❌ Error generating PDF: {e}")
+                    logger.error(f"PDF generation failed: {e}")
+            
             # Display preview
             print("\n" + "=" * 60)
             print("📖 SUMMARY PREVIEW (First 500 characters)")
@@ -234,9 +258,17 @@ def main():
         if final_state['summary_markdown']:
             print(f"\n📁 Your files:")
             if choice == 1:
-                print(f"   📄 Transcript: {transcript_path}")
-            print(f"   📋 Summary: {filepath}")
-            print(f"\n💡 Tip: Open the summary file to see the full analysis with external resources!")
+                print(f"   📄 Transcript: {Path(transcript_path).name}")
+            print(f"   📋 Summary: {Path(filepath).name}")
+            # Check if PDF was generated
+            pdf_path = Path(filepath).parent / f"{Path(filepath).stem}_ieee.pdf"
+            if pdf_path.exists():
+                print(f"   📃 IEEE PDF: {pdf_path.name}")
+            print(f"\n💡 Tips:")
+            print(f"   • Open the summary file to see the full analysis with external resources")
+            if pdf_path.exists():
+                print(f"   • The PDF is formatted as a student-friendly academic paper with enhanced readability")
+                print(f"   • Use 'python generate_pdf.py --all' to convert all summaries to PDF")
         
     except KeyboardInterrupt:
         print("\n\n⏹️  Process interrupted by user.")

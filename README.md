@@ -19,6 +19,7 @@ This project uses several APIs but is designed to minimize costs:
   - Synthesis Agent: Creates comprehensive markdown summaries
 - Support for both video (.mp4) and text transcript inputs
 - Structured markdown output with citations and external resources
+- **Professional PDF generation** with student-friendly single-column formatting
 - Interactive command-line interface
 
 ## Project Structure
@@ -36,7 +37,8 @@ summarize_lecture/
 │   ├── audio_extractor.py  # Video to audio
 │   ├── deepgram_client.py  # Transcription
 │   ├── gpt_cleaner.py      # Transcript cleanup
-│   └── google_search.py    # Web search
+│   ├── google_search.py    # Web search
+│   └── pdf_generator.py    # IEEE-style PDF generation
 ├── input/                 # Place video files here
 ├── output/               # Generated summaries
 └── temp/                 # Temporary files
@@ -91,10 +93,39 @@ summarize_lecture/
 5. **Review Output**
    - Find the cleaned transcript in `output/{filename}_cleaned_{timestamp}.txt`
    - Find the summary in `output/{filename}_{timestamp}_summary.md`
+   - Optionally generate IEEE-style PDF when prompted
+
+## PDF Generation
+
+The system includes professional IEEE-style PDF generation:
+
+### Automatic Generation
+When running the main workflow, you'll be prompted to generate a PDF after the summary is created.
+
+### Manual Generation
+```bash
+# Convert a single file
+python generate_pdf.py output/your_summary.md
+
+# Convert all markdown files
+python generate_pdf.py --all
+```
+
+### PDF Features
+- Single-column format optimized for student reading
+- Professional typography with Times New Roman
+- Color-coded sections for visual organization
+- Enhanced readability with improved spacing
+- **Comprehensive LaTeX mathematical notation support**
+- Proper rendering of equations, fractions, and scientific symbols
+- Academic reference formatting
+- Student-friendly layout perfect for study materials
+
+For detailed PDF generation instructions, see [PDF_GENERATION.md](PDF_GENERATION.md).
 
 ## Output Format
 
-The system generates two main outputs:
+The system generates multiple outputs:
 1. **Cleaned Transcript**: Enhanced with proper formatting and punctuation
 2. **Markdown Summary**: Including:
    - Title and overview
@@ -102,6 +133,13 @@ The system generates two main outputs:
    - Detailed section breakdowns
    - External resources and citations
    - Metadata and timestamps
+3. **Professional PDF** (optional): Student-friendly academic format with:
+   - Single-column layout for easy reading
+   - Enhanced typography and spacing
+   - Color-coded sections
+   - **Professional LaTeX mathematical notation rendering**
+   - Proper fractions, superscripts, subscripts, and scientific symbols
+   - Reference citations
 
 ## Requirements
 

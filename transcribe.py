@@ -53,7 +53,12 @@ def transcribe_video(video_path: str, output_filename: str = None) -> str:
         raw_transcript = transcription_result['text']
         
         logger.info(f"Raw transcript length: {len(raw_transcript)} characters")
-        logger.info(f"Transcription confidence: {transcription_result['metadata']['confidence']:.2%}")
+        
+        # Confidence may not be available for chunked transcription
+        if 'confidence' in transcription_result['metadata']:
+            logger.info(f"Transcription confidence: {transcription_result['metadata']['confidence']:.2%}")
+        if 'chunks_processed' in transcription_result['metadata']:
+            logger.info(f"Chunks processed: {transcription_result['metadata']['chunks_processed']}")
         
         # Save raw transcript (optional)
         raw_output_path = os.path.join(OUTPUT_DIR, f"{video_name}_raw.txt")
